@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Products Catalog</title>
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --text:#101828;
+      --primary:#4f46e5;
+      --border:#eaecf0;
+      --card:#fff;
+      --radius:14px;
+      --shadow: 0 8px 20px rgba(16,24,40,.06);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background:var(--bg);
+      color:var(--text);
+    }
+    .container{width:min(1100px, 92vw); margin:0 auto;}
+
+    /* topbar */
+    .topbar{background:#fff;border-bottom:1px solid var(--border);}
+    .nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
+    .brand{font-size:20px;font-weight:800;color:#2733ff}
+    .menu{display:flex;gap:22px;font-size:14px;align-items:center;}
+    .menu a{text-decoration:none;color:#111827;opacity:.85;padding:8px 6px;}
+    .menu a.active{color:var(--primary);font-weight:600}
+    .actions{display:flex;align-items:center;gap:14px;}
+    .iconbtn{
+      width:36px;height:36px;border-radius:10px;border:1px solid var(--border);
+      background:#fff;display:grid;place-items:center;cursor:pointer;
+    }
+
+    /* hero */
+    .hero{
+      background: radial-gradient(1200px 420px at 50% 30%, rgba(255,255,255,0.18), transparent 55%),
+                  linear-gradient(135deg, #0f1a63 0%, #2b2b7c 45%, #1c2b88 100%);
+      padding:54px 0 56px;
+    }
+    .hero h1{
+      margin:0;text-align:center;font-size:54px;letter-spacing:.2px;
+      color:#facc15;font-weight:900;
+    }
+    .hero p{margin:10px 0 0;text-align:center;color:rgba(255,255,255,.85);font-size:14px;}
+
+    /* tabs */
+    .main{padding:28px 0 70px;}
+    .tabs{display:flex;gap:12px;padding:18px 6px 22px;flex-wrap:wrap;}
+    .tab{
+      border:none;padding:10px 14px;border-radius:999px;cursor:pointer;
+      font-size:13px;font-weight:700;
+    }
+    .tab.active{
+      background: linear-gradient(180deg, #5b5af1, #4f46e5);
+      color:#fff; box-shadow: 0 8px 18px rgba(79,70,229,0.25);
+    }
+    .tab:not(.active){background:#f2f4f7;color:#344054;font-weight:600;}
+
+    /* grid/cards */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(220px, 1fr));
+      gap:22px;
+      padding:0 6px;
+    }
+    @media (max-width:980px){ .grid{grid-template-columns: repeat(2, minmax(240px, 1fr));} }
+    @media (max-width:760px){ .grid{grid-template-columns:1fr;} .hero h1{font-size:40px} }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      cursor:pointer;
+      transition:transform .12s ease, box-shadow .12s ease;
+    }
+    .card:hover{
+      transform:translateY(-2px);
+      box-shadow:0 10px 24px rgba(16,24,40,.10);
+    }
+    .thumb{height:160px;background:#eef2f6;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+    .card-body{padding:14px;}
+    .title{margin:0 0 14px;font-size:16px;font-weight:800;}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+    .price{font-size:18px;font-weight:900;color:#4f46e5;}
+    .controls{display:flex;align-items:center;gap:10px;}
+    .eye{
+      width:38px;height:36px;border-radius:10px;border:1px solid var(--border);
+      background:#f9fafb;display:grid;place-items:center;cursor:pointer;
+    }
+    .add{
+      height:36px;padding:0 14px;border-radius:10px;border:none;cursor:pointer;
+      color:#fff;font-weight:800;
+      background: linear-gradient(180deg, #5b5af1, #4f46e5);
+      box-shadow: 0 10px 18px rgba(79,70,229,0.22);
+    }
+    svg.i{width:18px;height:18px;stroke:#344054;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container">
+      <div class="nav">
+        <div class="brand">Shop</div>
+        <nav class="menu">
+          <a href="#">Home</a>
+          <a class="active" href="#">Products</a>
+          <a href="#">About</a>
+          <a href="#">Orders</a>
+        </nav>
+        <div class="actions">
+          <button class="iconbtn" title="Cart">🛒</button>
+          <button class="iconbtn" title="Account">👤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Products Catalog</h1>
+      <p>Discover exceptional quality textiles from Romania and Turkmenistan</p>
+    </div>
+  </section>
+
+  <main class="main">
+    <div class="container">
+      <div class="tabs">
+        <button class="tab active" data-filter="all">All Products</button>
+        <button class="tab" data-filter="jeans">Denim</button>
+        <button class="tab" data-filter="leather">Leather goods</button>
+        <button class="tab" data-filter="home">Home textiles</button>
+      </div>
+
+      <section class="grid" id="grid">
+        <!-- PRODUCT 1 -->
+        <article class="card" data-cat="leather" data-id="p1">
+          <div class="thumb">
+            <img alt="Classic shoes" src="kk1.jpg">
+          </div>
+          <div class="card-body">
+            <h3 class="title">Classic shoes</h3>
+            <div class="row">
+              <div class="price">13 Ron</div>
+              <div class="controls">
+                <button class="eye" data-open="p1" aria-label="View">
+                  <svg class="i" viewBox="0 0 24 24">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12Z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+                <button class="add" type="button">Add</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 2 -->
+        <article class="card" data-cat="jeans" data-id="p2">
+          <div class="thumb">
+            <img alt="Nusay Jeans premium" src="jeans.jpg">
+          </div>
+          <div class="card-body">
+            <h3 class="title">Nusay Jeans premium</h3>
+            <div class="row">
+              <div class="price">78 Ron</div>
+              <div class="controls">
+                <button class="eye" data-open="p2" aria-label="View">
+                  <svg class="i" viewBox="0 0 24 24">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12Z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+                <button class="add" type="button">Add</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 3 (Leather goods) -->
+        <article class="card" data-cat="leather" data-id="p3">
+          <div class="thumb">
+            <img alt="Leather belt"
+                 src="https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?auto=format&fit=crop&w=1400&q=70">
+          </div>
+          <div class="card-body">
+            <h3 class="title">Handmade leather belt</h3>
+            <div class="row">
+              <div class="price">45 Ron</div>
+              <div class="controls">
+                <button class="eye" data-open="p3" aria-label="View">
+                  <svg class="i" viewBox="0 0 24 24">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12Z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+                <button class="add" type="button">Add</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 4 (Home textiles) -->
+        <article class="card" data-cat="home" data-id="p4">
+          <div class="thumb">
+            <img alt="Cotton blanket" src="pl.jpg">
+          </div>
+          <div class="card-body">
+            <h3 class="title">Soft cotton blanket</h3>
+            <div class="row">
+              <div class="price">62 Ron</div>
+              <div class="controls">
+                <button class="eye" data-open="p4" aria-label="View">
+                  <svg class="i" viewBox="0 0 24 24">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12Z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+                <button class="add" type="button">Add</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 5 (Denim) -->
+        <article class="card" data-cat="jeans" data-id="p5">
+          <div class="thumb">
+            <img alt="Denim jacket" src="koynek.jpg">
+          </div>
+          <div class="card-body">
+            <h3 class="title">Denim jacket</h3>
+            <div class="row">
+              <div class="price">110 Ron</div>
+              <div class="controls">
+                <button class="eye" data-open="p5" aria-label="View">
+                  <svg class="i" viewBox="0 0 24 24">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12Z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+                <button class="add" type="button">Add</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 6 (placeholder) -->
+        <article class="card" data-cat="home" data-id="p6">
+          <div class="thumb">
+            <img alt="Product 6" src="cros.jpeg">
+          </div>
+          <div class="card-body">
+            <h3 class="title">PUT_PRODUCT_NAME_HERE</h3>
+            <div class="row">
+              <div class="price">PUT_PRICE Ron</div>
+              <div class="controls">
+                <button class="eye" data-open="p6" aria-label="View">
+                  <svg class="i" viewBox="0 0 24 24">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12Z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+                <button class="add" type="button">Add</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // products data
+    const PRODUCTS = {
+      p1: {
+        id: "p1",
+        title: "Classic shoes",
+        price: 13,
+        rating: 5,
+        reviews: 1,
+        description: "High-quality classic shoes. Comfortable and elegant.",
+        size: "M",
+        category: "leather",
+        images: [
+          "kk.jpg",
+          "kk1.jpg"
+        ]
+      },
+      p2: {
+        id: "p2",
+        title: "Nusay Jeans premium",
+        price: 78,
+        rating: 4,
+        reviews: 12,
+
+        // короткое описание для первого экрана на product.html
+        shortDescription: "Classic fit. Premium cotton. Durable denim designed for everyday wear with all-day comfort and modern style.",
+
+        // длинное описание с HTML
+        description:
+          '<p>Classic fit. Premium cotton. Durable denim designed for everyday wear with all-day comfort and modern style.</p>' +
+          '<h4>Key Features</h4>' +
+          '<ul>' +
+            '<li>100% cotton or 98% cotton + 2% lycra stretch</li>' +
+            '<li>Soft yet durable weave</li>' +
+            '<li>High-density denim (8oz–13oz)</li>' +
+            '<li>Comfortable fit for mobility and daily use</li>' +
+            '<li>Multiple size options (30–42)</li>' +
+            '<li>Long-lasting color and texture</li>' +
+          '</ul>' +
+          '<h4>Quality &amp; Origin</h4>' +
+          '<ul>' +
+            '<li>Manufactured by Turkmenbashi Jeans Complex</li>' +
+            '<li>Export-grade production</li>' +
+            '<li>Meets international textile standards</li>' +
+            '<li>Comes in protective polyethylene and carton packaging</li>' +
+          '</ul>' +
+          '<h4>Use Cases</h4>' +
+          '<ul>' +
+            '<li>✓ casual everyday use</li>' +
+            '<li>✓ work &amp; study</li>' +
+            '<li>✓ city wear</li>' +
+            '<li>✓ travel</li>' +
+          '</ul>' +
+          '<h4>Value Proposition</h4>' +
+          '<p>High-quality premium denim at an affordable price point.</p>',
+        size: "L",
+        category: "jeans",
+        images: [
+          "jeans.jpg",
+          "jeans2.jpg",
+          "size.png"
+        ]
+      },
+      p3: {
+        id: "p3",
+        title: "Handmade leather belt",
+        price: 45,
+        rating: 5,
+        reviews: 3,
+        description: "Genuine leather belt, handmade. Durable buckle, classic style.",
+        size: "One size",
+        category: "leather",
+        images: [
+          "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?auto=format&fit=crop&w=1400&q=70",
+          "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=1400&q=70",
+          "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=1400&q=70"
+        ]
+      },
+      p4: {
+        id: "p4",
+        title: "Soft cotton blanket",
+        price: 62,
+        rating: 4,
+        reviews: 9,
+        description: "Warm and soft cotton blanket for home. Easy to wash and durable.",
+        size: "150x200 cm",
+        category: "home",
+        images: [
+          "pl.jpg", "pl2.jpg"
+        ]
+      },
+      p5: {
+        id: "p5",
+        title: "Denim jacket",
+        price: 110,
+        rating: 5,
+        reviews: 6,
+        description: "Classic denim jacket, comfortable and stylish. Perfect for everyday wear.",
+        size: "M",
+        category: "jeans",
+        images: [
+          "koynek.jpg"
+        ]
+      },
+      p6: {
+        id: "p6",
+        title: "PUT_PRODUCT_NAME_HERE",
+        price: 0,
+        rating: 5,
+        reviews: 1,
+        description: "PUT_DESCRIPTION_HERE",
+        size: "PUT_SIZE_HERE",
+        category: "home",
+        images: [
+          "PUT_IMAGE_1_URL_HERE",
+          "PUT_IMAGE_2_URL_HERE",
+          "PUT_IMAGE_3_URL_HERE"
+        ]
+      }
+    };
+
+    function openProduct(productId){
+      const p = PRODUCTS[productId];
+      if(!p) return;
+      localStorage.setItem("selectedProduct", JSON.stringify(p));
+      window.location.href = "product.html";
+    }
+
+    // tabs filtering
+    const tabs = document.querySelectorAll('.tab');
+    const cards = document.querySelectorAll('.card');
+    tabs.forEach(t => {
+      t.addEventListener('click', () => {
+        tabs.forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        const f = t.dataset.filter;
+        cards.forEach(c => {
+          const cat = c.dataset.cat;
+          c.style.display = (f === 'all' || f === cat) ? '' : 'none';
+        });
+      });
+    });
+
+    // click on eye -> open product
+    document.querySelectorAll('[data-open]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openProduct(btn.dataset.open);
+      });
+    });
+
+    // click anywhere on card -> open product
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', () => openProduct(card.dataset.id));
+    });
+  </script>
+</body>
+</html>
